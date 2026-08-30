@@ -79,8 +79,12 @@ npm install
 npm run serve       # then open http://localhost:8765
 ```
 
-Or publish `site/` with GitHub Pages — Settings → Pages → deploy from branch,
-folder `/site`. No build step is required.
+Or publish it with GitHub Pages. `.github/workflows/pages.yml` uploads `site/`
+on every push to `main`; to switch it on, go to **Settings → Pages** and set
+**Source** to **GitHub Actions**. Nothing is published until you do.
+
+(Pages' "deploy from a branch" option only serves the repository root or `/docs`,
+which is why this goes through a workflow rather than a folder setting.)
 
 ## How close is it?
 
