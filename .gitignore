@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.log
+
+# `npm run shoot` writes three sets of screenshots. Only the shots of the live
+# Wix site are kept: they are the one thing here that cannot be regenerated once
+# the site is gone. The archive's own renders and the diffs are reproducible
+# from what is committed, and would otherwise churn on every run.
+archive/screenshots/archive/
+archive/screenshots/diff/
+tools/.repair-inject.js

@@ -1,0 +1,31 @@
+/*
+ * Layout that Wix used to compute in JavaScript.
+ *
+ * Inlined into every page by localize.mjs. Keep it small and keep every rule
+ * scoped: this stylesheet wins over Wix's own, and a selector that is too broad
+ * will quietly distort content images.
+ */
+
+/*
+ * Page and section backgrounds live in a <wow-image> wrapper whose inner <img>
+ * is sized by Wix's runtime. Frozen, the <img> falls back to its intrinsic
+ * aspect ratio — on a 1920x1080 viewport it came out 993px tall instead of
+ * 1080px, and `object-fit: cover` then cropped the photo to a visibly different
+ * part of the frame. Filling the wrapper restores the live framing.
+ */
+wow-image.bgImage > img,
+[id^="bgMedia_"] wow-image > img,
+[id^="img_pageBackground"] > img {
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover;
+}
+
+/*
+ * Wix's own promo banner. It is not part of the site, but it has to be present
+ * while the page is being captured (see tools/prep.js) — so it is removed here,
+ * at display time, instead.
+ */
+#WIX_ADS {
+	display: none !important;
+}

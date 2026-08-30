@@ -1,0 +1,18 @@
+{
+  "origin": "https://theinscrutableengi.wixsite.com",
+  "base": "https://theinscrutableengi.wixsite.com/brsc",
+  "pages": [
+    { "path": "/brsc",                "out": "index.html",           "title": "Main" },
+    { "path": "/brsc/videos",         "out": "videos.html",          "title": "Videos" },
+    { "path": "/brsc/glory-hall",     "out": "glory-hall.html",      "title": "Glory Hall" },
+    { "path": "/brsc/state-personnel","out": "state-personnel.html", "title": "Personnel" },
+    { "path": "/brsc/blog",           "out": "blog.html",            "title": "Results/Updates" },
+    { "path": "/brsc/post/6th-brsc-competition",  "out": "post/6th-brsc-competition.html",  "title": "6th BRSC competition" },
+    { "path": "/brsc/post/7th-brsc-competition",  "out": "post/7th-brsc-competition.html",  "title": "7th BRSC competition" },
+    { "path": "/brsc/post/8th-brsc-competition",  "out": "post/8th-brsc-competition.html",  "title": "8th BRSC competition" },
+    { "path": "/brsc/post/9th-brsc-competition",  "out": "post/9th-brsc-competition.html",  "title": "9th BRSC competition" },
+    { "path": "/brsc/post/civilian-harvester-with-rockets-wins-9th-design-vote", "out": "post/civilian-harvester-with-rockets-wins-9th-design-vote.html", "title": "Civilian harvester with rockets wins 9th design vote" },
+    { "path": "/brsc/post/10th-brsc-competition-voting-won-in-a-landslide",      "out": "post/10th-brsc-competition-voting-won-in-a-landslide.html",      "title": "10th BRSC competition voting won in a landslide" },
+    { "path": "/brsc/profile/theinscrutableengineer/profile", "out": "profile/theinscrutableengineer.html", "title": "The Inscrutable Orchestrator | Profile" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "preserve-brsc",
+  "private": true,
+  "type": "module",
+  "description": "Offline preservation of the Brick Rigs Scrappen Competitions Wix site",
+  "scripts": {
+    "capture": "node tools/capture.mjs",
+    "localize": "node tools/localize.mjs",
+    "shoot": "node tools/shoot.mjs",
+    "serve": "node tools/serve.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "devDependencies": {
+    "pixelmatch": "^7.2.0",
+    "playwright": "^1.49.0",
+    "pngjs": "^7.0.0",
+    "single-file-cli": "^2.0.83"
+  }
+}
