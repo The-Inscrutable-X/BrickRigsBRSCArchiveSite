@@ -11,11 +11,11 @@
  * Usage: node tools/localize.mjs
  */
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const SITE = join(ROOT, "site");
+const SITE = ROOT;
 const ASSETS = join(SITE, "assets");
 
 // Anything smaller than this stays inline: thousands of tiny icon files would
@@ -46,17 +46,11 @@ for (const page of manifest.pages) {
 	}
 }
 
-async function htmlFiles(dir) {
-	const found = [];
-	for (const entry of await readdir(dir, { withFileTypes: true })) {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) {
-			if (entry.name !== "assets") found.push(...await htmlFiles(path));
-		} else if (entry.name.endsWith(".html")) {
-			found.push(path);
-		}
-	}
-	return found;
+// Driven by the manifest rather than by walking the tree: the archive now lives
+// at the repository root, alongside tools/ and archive/, and only the captured
+// pages should be rewritten.
+function archivedPages() {
+	return manifest.pages.map(page => join(SITE, page.out));
 }
 
 await mkdir(ASSETS, { recursive: true });
@@ -65,7 +59,7 @@ const unmapped = new Map();
 let extracted = 0;
 let savedBytes = 0;
 
-for (const file of await htmlFiles(SITE)) {
+for (const file of archivedPages()) {
 	let html = await readFile(file, "utf8");
 	const before = html.length;
 	const up = relative(dirname(file), SITE).replace(/\\/g, "/");
@@ -125,7 +119,7 @@ for (const [name, buffer] of written) {
 	await writeFile(join(ASSETS, name), buffer);
 }
 
-console.log(`\n${extracted} unique assets written to site/assets/`);
+console.log(`\n${extracted} unique assets written to assets/`);
 console.log(`~${(savedBytes / 1048576).toFixed(0)} MB of inline base64 replaced by shared files.`);
 
 if (unmapped.size) {

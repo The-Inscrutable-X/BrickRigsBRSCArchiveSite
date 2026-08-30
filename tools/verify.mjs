@@ -10,7 +10,7 @@ import { join, resolve, dirname, normalize } from "node:path";
 import { chromium } from "playwright";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const SITE = join(ROOT, "site");
+const SITE = ROOT;
 const args = process.argv.slice(2);
 const port = Number(args[args.indexOf("--port") + 1] || 8765);
 

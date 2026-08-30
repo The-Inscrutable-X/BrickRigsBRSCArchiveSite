@@ -1,4 +1,6 @@
 # The captured pages are generated single-line HTML — diffing them line by line
 # is meaningless, and git's rename detection is more useful than a text diff.
-site/**/*.html -diff
-site/assets/** binary
+*.html -diff
+post/** -diff
+profile/** -diff
+assets/** binary

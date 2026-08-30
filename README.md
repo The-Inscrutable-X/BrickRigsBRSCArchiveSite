@@ -79,12 +79,13 @@ npm install
 npm run serve       # then open http://localhost:8765
 ```
 
-Or publish it with GitHub Pages. `.github/workflows/pages.yml` uploads `site/`
-on every push to `main`; to switch it on, go to **Settings → Pages** and set
-**Source** to **GitHub Actions**. Nothing is published until you do.
+It is also published with GitHub Pages, straight from `main`. The pages live at
+the repository root rather than in a subdirectory because that is where Pages
+looks when it serves a branch — put them in `site/` and Pages serves the README
+instead. `.nojekyll` stops Pages trying to process the archive as a Jekyll site.
 
-(Pages' "deploy from a branch" option only serves the repository root or `/docs`,
-which is why this goes through a workflow rather than a folder setting.)
+`npm run serve` deliberately serves the same root, so local preview and the
+published site are the same thing.
 
 ## How close is it?
 

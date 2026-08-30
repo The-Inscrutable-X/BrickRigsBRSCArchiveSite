@@ -13,7 +13,9 @@ import { chromium } from "playwright";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "..");
 const TOOLS = join(ROOT, "tools");
-const SITE = join(ROOT, "site");
+// The archive is the repository root: GitHub Pages serves a branch's root
+// directly, so the pages have to sit where Pages looks for them.
+const SITE = ROOT;
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {

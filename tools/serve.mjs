@@ -1,9 +1,11 @@
-/* Minimal static server for previewing the preserved site locally. */
+/* Minimal static server for previewing the preserved site locally, laid out
+   the same way GitHub Pages serves it. */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
 
-const ROOT = resolve(import.meta.dirname, "..", "site");
+// Serves the repository root, which is exactly what GitHub Pages serves.
+const ROOT = resolve(import.meta.dirname, "..");
 const PORT = Number(process.env.PORT || 8765);
 const TYPES = {
 	".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
@@ -29,4 +31,4 @@ createServer(async (req, res) => {
 		res.writeHead(404, { "content-type": "text/plain" });
 		res.end("404");
 	}
-}).listen(PORT, () => console.log(`serving site/ at http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`serving the archive at http://localhost:${PORT}`));
