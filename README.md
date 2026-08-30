@@ -53,6 +53,18 @@ the page still shows every thumbnail, title and description as it looked. To
 make the archive fully self-contained, download the six videos into
 `site/assets/video/` and point `tools/revive.js` at the local files.
 
+## Worth doing while the Wix account still exists
+
+This archive preserves the site *as rendered*, which means the images in
+`site/assets/` are Wix's optimised variants — resized, re-encoded, cropped to
+the slots they sit in at 1920px. They are what a visitor saw, but they are not
+the files that were uploaded.
+
+The originals are still in the Wix dashboard under Media Manager, and they are
+the one thing here that no amount of capturing can recover. Downloading them
+into `archive/originals/` costs one afternoon and makes this a preservation copy
+rather than only a faithful screenshot of one.
+
 ## A note on width
 
 Pages are captured at a 1920×1080 viewport. A frozen page cannot re-run Wix's
