@@ -25,7 +25,7 @@ stable: nothing here depends on Wix continuing to serve anything.
 |---|---|
 | All 5 pages, all 6 blog posts, the author profile | full text, layout, fonts, images |
 | Glory Hall gallery | all 17 slides, captions, working arrows and keyboard |
-| Videos page | thumbnails, titles, descriptions, playback |
+| Videos page | all 9 videos, their pager, and playback |
 | Navigation | rewritten to the local files; works offline |
 | Visual proof | `archive/screenshots/live/` — the real site, as it looked |
 
@@ -109,6 +109,11 @@ Two mistakes are worth knowing about, because both looked fine until measured:
   early version of this archive dropped every comment thread — including a
   reader's comment, and the screenshot attached to it, on the 9th competition
   post. `tools/prep.js` now scrolls each page end to end before capture.
+- **The video list only mounts two pages at a time.** It shows the playlist
+  three across and tears the earlier cards out of the DOM as you page, so
+  freezing the page captured 6 of the 9 videos and left the "Next videos"
+  button dead. `prep.js` now pages through the whole list during capture,
+  cloning each page of cards, and rebuilds the track with all of them.
 - **`--browser-height` is the window, not the viewport.** At `1920x1080` pages
   were really laid out at `1920x993`. Wix picks which crop of a background photo
   to download from the element's height, so the archive was inlining a 1600x828

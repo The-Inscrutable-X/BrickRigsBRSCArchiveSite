@@ -279,8 +279,22 @@ wow-image.bgImage > img,
 
 		const play = id => {
 			if (!id) return;
-			stage.style.position = getComputedStyle(stage).position === "static" ? "relative" : stage.style.position;
-			for (const old of stage.querySelectorAll("iframe")) old.remove();
+
+			/*
+			 * The live player swaps the whole stage for the embed. Appending to
+			 * it instead left the frozen thumbnail and its play-button overlay
+			 * sitting on top of the video, so the first click only ever looked
+			 * like it had done nothing. Pin the height first: once the poster is
+			 * hidden there is nothing left to hold the stage open.
+			 */
+			const height = stage.getBoundingClientRect().height;
+			if (height) stage.style.height = `${height}px`;
+			if (getComputedStyle(stage).position === "static") stage.style.position = "relative";
+			// Wix leaves its own empty <iframe> nested inside the stage; drop every
+			// frame in there, not just the direct children, or it lingers behind
+			// the embed and shadows it in the DOM.
+			for (const frame of stage.querySelectorAll("iframe")) frame.remove();
+			for (const child of [...stage.children]) child.style.display = "none";
 			stage.appendChild(playerFrame(id));
 		};
 
@@ -308,6 +322,66 @@ wow-image.bgImage > img,
 				play(button.closest("[data-archived-youtube]")?.dataset.archivedYoutube || featured);
 			}, true);
 		}
+	}
+
+	/* --- The video list's pager ---------------------------------------------
+	 * tools/prep.js rebuilt the track so that every page of cards is present,
+	 * rather than the two Wix happened to have mounted. Wix positioned those
+	 * pages from JavaScript, so rather than try to preserve numbers that are no
+	 * longer being recalculated, lay the track out here and move it a page at a
+	 * time. The cards themselves keep Wix's own markup and styling.
+	 */
+	function reviveVideoList() {
+		const viewport = document.querySelector('[data-hook="content-slider-content"]');
+		const track = viewport && viewport.firstElementChild;
+		if (!track || track.dataset.revived) return;
+
+		const pages = [...track.querySelectorAll("[data-archived-page]")];
+		if (pages.length < 2) return;
+		track.dataset.revived = "1";
+
+		const next = document.querySelector('[data-hook="nav-button-next"]');
+		const prev = document.querySelector('[data-hook="nav-button-prev"]');
+
+		/*
+		 * Wix pages this slider by transforming the viewport itself, and the
+		 * capture freezes whatever offset it was left on — prep.js has to page
+		 * to the end to collect every card, so that offset is the *last* page.
+		 * Clearing it puts the list back at the beginning; the track below is
+		 * what we move from here on.
+		 */
+		viewport.style.transform = "none";
+		viewport.style.overflow = "hidden";
+		track.style.position = "relative";
+		track.style.display = "flex";
+		track.style.transform = "translateX(0)";
+		track.style.transition = "transform .35s ease";
+		for (const page of pages) {
+			page.style.position = "static";
+			page.style.left = "auto";
+			page.style.flex = "0 0 auto";
+		}
+
+		let index = 0;
+		const apply = () => {
+			const step = pages[0].getBoundingClientRect().width || 940;
+			track.style.transform = `translateX(${-index * step}px)`;
+			if (prev) prev.style.visibility = index > 0 ? "" : "hidden";
+			if (next) next.style.visibility = index < pages.length - 1 ? "" : "hidden";
+		};
+
+		if (next) next.addEventListener("click", event => {
+			event.preventDefault();
+			event.stopPropagation();
+			if (index < pages.length - 1) { index++; apply(); }
+		}, true);
+		if (prev) prev.addEventListener("click", event => {
+			event.preventDefault();
+			event.stopPropagation();
+			if (index > 0) { index--; apply(); }
+		}, true);
+
+		apply();
 	}
 
 	/* --- Links to things that no longer exist -------------------------------
@@ -359,6 +433,7 @@ wow-image.bgImage > img,
 	function start() {
 		reviveGalleries();
 		reviveVideos();
+		reviveVideoList();
 		markUnavailable();
 	}
 

@@ -85,9 +85,9 @@ for (const page of targets) {
 		`--browser-width=${width}`,
 		`--browser-height=${windowHeight}`,
 		"--browser-wait-until=networkIdle",
-		// Long enough for tools/prep.js to finish scrolling the page and for the
-		// lazy widgets that scrolling wakes up to render.
-		"--browser-wait-delay=22000",
+		// Long enough for tools/prep.js to scroll the page, page through the
+		// video list collecting every card, and let it all settle.
+		"--browser-wait-delay=38000",
 		"--browser-load-max-time=120000",
 		"--browser-capture-max-time=180000",
 		`--browser-script=${join(TOOLS, "prep.js")}`,

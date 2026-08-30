@@ -107,6 +107,63 @@
 		await sleep(1500);
 	}
 
+	/*
+	 * The Videos page lists its playlist three at a time in a paged slider, and
+	 * it only ever keeps a couple of pages mounted — page forward and the
+	 * earlier cards are torn out of the DOM again. Freezing the page as-is
+	 * therefore captured 6 of the 9 videos and left the rest unreachable.
+	 *
+	 * So page through the whole list first, cloning each page of cards as it
+	 * appears, then rebuild the track with all of them before the capture. The
+	 * clones are Wix's own markup, so the archived list looks exactly right and
+	 * every thumbnail gets inlined; site/assets/revive.js does the paging
+	 * afterwards.
+	 */
+	function pageIds(node) {
+		const found = node.innerHTML.match(/vi\/([A-Za-z0-9_-]{11})\//g) || [];
+		return [...new Set(found.map(match => match.slice(3, 14)))];
+	}
+
+	async function harvestVideoPages() {
+		const window_ = document.querySelector('[data-hook="content-slider-content"]');
+		const next = document.querySelector('[data-hook="nav-button-next"]');
+		const track = window_ && window_.firstElementChild;
+		if (!window_ || !next || !track) return;
+
+		// Keyed by each page's first video, so a page first seen half-filled is
+		// replaced by the complete version rather than duplicated.
+		const pages = new Map();
+		function collect() {
+			for (const page of track.children) {
+				const ids = pageIds(page);
+				if (!ids.length) continue;
+				const seen = pages.get(ids[0]);
+				if (!seen || pageIds(seen).length < ids.length) {
+					pages.set(ids[0], page.cloneNode(true));
+				}
+			}
+		}
+
+		collect();
+		let quiet = 0;
+		for (let click = 0; click < 15 && quiet < 2; click++) {
+			const before = [...pages.values()].reduce((n, page) => n + pageIds(page).length, 0);
+			next.click();
+			await sleep(2200);
+			collect();
+			const after = [...pages.values()].reduce((n, page) => n + pageIds(page).length, 0);
+			quiet = after > before ? 0 : quiet + 1;
+		}
+
+		track.textContent = "";
+		let index = 0;
+		for (const page of pages.values()) {
+			page.setAttribute("data-archived-page", String(index++));
+			track.appendChild(page);
+		}
+		await sleep(1200);
+	}
+
 	// Wix hydrates progressively, so one pass is not enough.
 	const timer = setInterval(sweep, 250);
 	setTimeout(() => clearInterval(timer), 60000);
@@ -114,6 +171,8 @@
 	window.addEventListener("load", () => {
 		sweep();
 		// Only the top document scrolls; widget frames scroll with it.
-		if (window.top === window) scrollEverythingIntoView();
+		if (window.top === window) {
+			scrollEverythingIntoView().then(harvestVideoPages);
+		}
 	});
 })();
